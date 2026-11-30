@@ -43,6 +43,15 @@ describe("home page", () => {
     expect(readFileSync("app/globals.css", "utf8")).toMatch(/--red: #e10600;/);
   });
 
+  it("shows the New drops label above the headline in white", () => {
+    setup();
+    const banner = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    expect(within(banner).getByText("New drops")).toHaveClass("eyebrow");
+    expect(readFileSync("components/Banner.module.css", "utf8")).toMatch(
+      /\.eyebrow \{[^}]*color: #fff;/,
+    );
+  });
+
   it("stretches the banner across the full page width while the products stay centered", () => {
     setup();
     const banner = screen.getByRole("heading", { level: 1 }).closest("section")!;
