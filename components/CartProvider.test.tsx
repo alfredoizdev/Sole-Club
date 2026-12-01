@@ -42,6 +42,16 @@ describe("cart", () => {
     expect(cart.current.total).toBe(second.price);
   });
 
+  it("clears every product line", () => {
+    const cart = renderCart();
+    act(() => cart.current.add(first));
+    act(() => cart.current.add(second));
+    act(() => cart.current.clear());
+    expect(cart.current.lines).toEqual([]);
+    expect(cart.current.count).toBe(0);
+    expect(cart.current.total).toBe(0);
+  });
+
   it("opens and closes", () => {
     const cart = renderCart();
     act(() => cart.current.open());

@@ -139,6 +139,11 @@
   color: var(--accent);
 }
 
+.clear {
+  align-self: flex-end;
+  margin: 12px 24px;
+}
+
 .footer {
   display: flex;
   align-items: center;
