@@ -44,9 +44,10 @@ describe("header menu", () => {
     });
   });
 
-  it("colors the current link with the Shop now red", () => {
+  it("colors the current link with the store red", () => {
     const css = readFileSync("components/Header.module.css", "utf8");
     expect(css).toMatch(/\.navLink\.active \{[^}]*color: var\(--red\);/);
+    expect(readFileSync("app/globals.css", "utf8")).toMatch(/--red: #e10600;/);
     expect(css).toMatch(/\.header \{[^}]*grid-template-columns: 1fr auto 1fr;/);
   });
 
