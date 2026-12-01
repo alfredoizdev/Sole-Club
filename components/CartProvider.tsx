@@ -13,6 +13,7 @@ type CartContextValue = {
   add: (product: Product) => void;
   decrease: (productId: string) => void;
   remove: (productId: string) => void;
+  clear: () => void;
   open: () => void;
   close: () => void;
 };
@@ -46,14 +47,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((current) => current.filter((line) => line.product.id !== productId));
   }, []);
 
+  const clear = useCallback(() => setLines([]), []);
+
   const open = useCallback(() => setIsOpen(true), []);
   const close = useCallback(() => setIsOpen(false), []);
 
   const value = useMemo(() => {
     const count = lines.reduce((sum, line) => sum + line.quantity, 0);
     const total = lines.reduce((sum, line) => sum + line.quantity * line.product.price, 0);
-    return { lines, count, total, isOpen, add, decrease, remove, open, close };
-  }, [lines, isOpen, add, decrease, remove, open, close]);
+    return { lines, count, total, isOpen, add, decrease, remove, clear, open, close };
+  }, [lines, isOpen, add, decrease, remove, clear, open, close]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

@@ -1,13 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/products";
 import { useCart } from "./CartProvider";
 import styles from "./CartPanel.module.css";
 
 export default function CartPanel() {
-  const { lines, total, isOpen, close, add, decrease, remove } = useCart();
+  const { lines, total, isOpen, close, add, decrease, remove, clear } = useCart();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const handleClear = () => {
+    clear();
+    // The Clear cart button unmounts once the cart is empty; keep focus inside the dialog.
+    closeButtonRef.current?.focus();
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -24,7 +31,7 @@ export default function CartPanel() {
       <aside className={styles.panel} role="dialog" aria-modal="true" aria-label="Your cart">
         <div className={styles.head}>
           <h2 className={styles.title}>Your cart</h2>
-          <button type="button" className={styles.close} onClick={close} aria-label="Close cart">
+          <button ref={closeButtonRef} type="button" className={styles.close} onClick={close} aria-label="Close cart">
             ×
           </button>
         </div>
@@ -87,6 +94,12 @@ export default function CartPanel() {
               </li>
             ))}
           </ul>
+        )}
+
+        {lines.length > 0 && (
+          <button type="button" className={`${styles.remove} ${styles.clear}`} onClick={handleClear}>
+            Clear cart
+          </button>
         )}
 
         <div className={styles.footer}>

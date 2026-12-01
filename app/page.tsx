@@ -1,6 +1,7 @@
 import Banner from "@/components/Banner";
 import CartPanel from "@/components/CartPanel";
 import { CartProvider } from "@/components/CartProvider";
+import { FavoritesProvider } from "@/components/FavoritesProvider";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ProductMosaic from "@/components/ProductMosaic";
@@ -17,7 +18,9 @@ export default function HomePage() {
         <main className={styles.main}>
           <Banner product={bannerProduct} />
           <div className={styles.content}>
-            <ProductMosaic products={products} />
+            <FavoritesProvider>
+              <ProductMosaic products={products} />
+            </FavoritesProvider>
           </div>
         </main>
         <Footer />
