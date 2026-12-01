@@ -102,6 +102,27 @@ describe("home page", () => {
     expect(screen.getByRole("button", { name: /open cart, 10 items/i })).toBeInTheDocument();
   });
 
+  it("fills a tile's heart when saved as a favorite and empties it when clicked again", async () => {
+    const { user, tiles } = setup();
+    const [a, b] = products;
+    const heart = within(tiles[0]).getByRole("button", { name: `Save ${a.name} to favorites` });
+    const otherHeart = within(tiles[1]).getByRole("button", { name: `Save ${b.name} to favorites` });
+    const fill = () => heart.querySelector("path")!.getAttribute("fill");
+    expect(heart).toHaveAttribute("aria-pressed", "false");
+    expect(fill()).toBe("none");
+
+    await user.click(heart);
+    expect(heart).toHaveAttribute("aria-pressed", "true");
+    expect(heart).toHaveClass("saved");
+    expect(fill()).toBe("currentColor");
+    expect(otherHeart).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(heart);
+    expect(heart).toHaveAttribute("aria-pressed", "false");
+    expect(heart).not.toHaveClass("saved");
+    expect(fill()).toBe("none");
+  });
+
   it("opens the cart panel with the added items, their total, and removes items", async () => {
     const { user, tiles, cartCount, dialog } = setup();
     const [a, , , d] = products;
