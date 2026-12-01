@@ -51,7 +51,7 @@ export default function Header() {
           />
         </svg>
         <span className={styles.badge} data-testid="cart-count">
-          {count}
+          {count > 9 ? "9+" : count}
         </span>
       </button>
     </header>
