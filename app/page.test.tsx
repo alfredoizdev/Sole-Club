@@ -34,13 +34,15 @@ describe("home page", () => {
     expect(screen.getByRole("contentinfo")).toHaveTextContent("Sole Club");
   });
 
-  it("tilts the sneaker as it floats and makes the Shop now button red", () => {
+  it("tilts the sneaker as it floats and gives the Shop now button a white outline on a transparent background", () => {
     const css = readFileSync("components/Banner.module.css", "utf8");
     const float = css.slice(css.indexOf("@keyframes float"));
     expect(float).toMatch(/translateY\(0\) rotate\(-3deg\)/);
     expect(float).toMatch(/translateY\(-18px\) rotate\(3deg\)/);
-    expect(css).toMatch(/\.cta \{[^}]*background: var\(--red\);/);
-    expect(readFileSync("app/globals.css", "utf8")).toMatch(/--red: #e10600;/);
+    const cta = css.match(/\.cta \{([^}]*)\}/)?.[1] ?? "";
+    expect(cta).toMatch(/border: 3px solid #fff;/);
+    expect(cta).toMatch(/background: transparent;/);
+    expect(cta).toMatch(/color: #fff;/);
   });
 
   it("shows the New drops label above the headline in white", () => {
