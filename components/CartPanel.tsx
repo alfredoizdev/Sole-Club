@@ -7,7 +7,7 @@ import { useCart } from "./CartProvider";
 import styles from "./CartPanel.module.css";
 
 export default function CartPanel() {
-  const { lines, total, isOpen, close, remove } = useCart();
+  const { lines, total, isOpen, close, add, decrease, remove } = useCart();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -40,10 +40,41 @@ export default function CartPanel() {
                 </div>
                 <div className={styles.details}>
                   <p className={styles.name}>{product.name}</p>
-                  <p className={styles.price}>
-                    {formatPrice(product.price)}
-                    {quantity > 1 && <span className={styles.qty}> × {quantity}</span>}
-                  </p>
+                  <p className={styles.price}>{formatPrice(product.price)}</p>
+                  <div className={styles.stepper}>
+                    <button
+                      type="button"
+                      className={styles.step}
+                      onClick={(event) => {
+                        if (quantity === 1) {
+                          // The item is about to unmount; keep focus inside the dialog.
+                          const item = event.currentTarget.closest("li");
+                          const neighbor = item?.nextElementSibling ?? item?.previousElementSibling;
+                          const target =
+                            neighbor?.querySelector<HTMLButtonElement>("button") ??
+                            event.currentTarget
+                              .closest('[role="dialog"]')
+                              ?.querySelector<HTMLButtonElement>("button");
+                          target?.focus();
+                        }
+                        decrease(product.id);
+                      }}
+                      aria-label={`Decrease ${product.name} quantity`}
+                    >
+                      −
+                    </button>
+                    <span className={styles.qty} data-testid={`quantity-${product.id}`}>
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      className={styles.step}
+                      onClick={() => add(product)}
+                      aria-label={`Increase ${product.name} quantity`}
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
                 <button
                   type="button"

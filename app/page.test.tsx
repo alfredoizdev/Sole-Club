@@ -122,6 +122,30 @@ describe("home page", () => {
     expect(cartCount()).toBe("1");
   });
 
+  it("raises and lowers an item's quantity in the cart panel, removing it when lowered from 1", async () => {
+    const { user, tiles, cartCount, dialog } = setup();
+    const [a] = products;
+    await user.click(within(tiles[0]).getByRole("button", { name: "Add to cart" }));
+    await user.click(screen.getByRole("button", { name: /open cart/i }));
+    const panel = within(dialog());
+    const quantity = () => panel.getByTestId(`quantity-${a.id}`).textContent;
+    expect(quantity()).toBe("1");
+
+    await user.click(panel.getByRole("button", { name: `Increase ${a.name} quantity` }));
+    expect(quantity()).toBe("2");
+    expect(panel.getByTestId("cart-total")).toHaveTextContent(formatPrice(a.price * 2));
+    expect(cartCount()).toBe("2");
+
+    await user.click(panel.getByRole("button", { name: `Decrease ${a.name} quantity` }));
+    expect(quantity()).toBe("1");
+    expect(cartCount()).toBe("1");
+
+    await user.click(panel.getByRole("button", { name: `Decrease ${a.name} quantity` }));
+    expect(panel.queryByText(a.name)).not.toBeInTheDocument();
+    expect(panel.getByText("Your cart is empty.")).toBeInTheDocument();
+    expect(cartCount()).toBe("0");
+  });
+
   it("closes the cart panel with the X button or by clicking outside", async () => {
     const { user, dialog } = setup();
     const root = () => dialog().parentElement!;

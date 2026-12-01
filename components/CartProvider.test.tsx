@@ -42,6 +42,21 @@ describe("cart", () => {
     expect(cart.current.total).toBe(second.price);
   });
 
+  it("lowers a product's quantity by one and drops the line when it reaches zero", () => {
+    const cart = renderCart();
+    act(() => cart.current.add(first));
+    act(() => cart.current.add(first));
+    act(() => cart.current.add(second));
+    act(() => cart.current.decrease(first.id));
+    expect(cart.current.lines).toEqual([
+      { product: first, quantity: 1 },
+      { product: second, quantity: 1 },
+    ]);
+    act(() => cart.current.decrease(first.id));
+    expect(cart.current.lines).toEqual([{ product: second, quantity: 1 }]);
+    expect(cart.current.total).toBe(second.price);
+  });
+
   it("opens and closes", () => {
     const cart = renderCart();
     act(() => cart.current.open());

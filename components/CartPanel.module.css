@@ -120,8 +120,32 @@
   color: var(--muted);
 }
 
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.step {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.step:hover {
+  border-color: var(--text);
+}
+
 .qty {
+  min-width: 1.5ch;
   color: var(--text);
+  font-weight: 700;
+  text-align: center;
 }
 
 .remove {
