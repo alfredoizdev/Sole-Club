@@ -92,6 +92,16 @@ describe("home page", () => {
     expect(screen.getByRole("button", { name: /open cart, 3 items/i })).toBeInTheDocument();
   });
 
+  it("shows 9+ on the menu cart count once the cart has more than 9 items", async () => {
+    const { user, tiles, cartCount } = setup();
+    const addToCart = within(tiles[0]).getByRole("button", { name: "Add to cart" });
+    for (let i = 0; i < 9; i++) await user.click(addToCart);
+    expect(cartCount()).toBe("9");
+    await user.click(addToCart);
+    expect(cartCount()).toBe("9+");
+    expect(screen.getByRole("button", { name: /open cart, 10 items/i })).toBeInTheDocument();
+  });
+
   it("opens the cart panel with the added items, their total, and removes items", async () => {
     const { user, tiles, cartCount, dialog } = setup();
     const [a, , , d] = products;
