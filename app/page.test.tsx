@@ -122,6 +122,24 @@ describe("home page", () => {
     expect(cartCount()).toBe("1");
   });
 
+  it("shows Clear cart only when the cart has items and empties it when clicked", async () => {
+    const { user, tiles, cartCount, dialog } = setup();
+    await user.click(screen.getByRole("button", { name: /open cart/i }));
+    expect(within(dialog()).queryByRole("button", { name: "Clear cart" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Close cart" }));
+
+    await user.click(within(tiles[0]).getByRole("button", { name: "Add to cart" }));
+    await user.click(within(tiles[3]).getByRole("button", { name: "Add to cart" }));
+    await user.click(screen.getByRole("button", { name: /open cart/i }));
+    const panel = within(dialog());
+    await user.click(panel.getByRole("button", { name: "Clear cart" }));
+
+    expect(panel.getByText("Your cart is empty.")).toBeInTheDocument();
+    expect(panel.queryByRole("button", { name: "Clear cart" })).not.toBeInTheDocument();
+    expect(panel.getByTestId("cart-total")).toHaveTextContent(formatPrice(0));
+    expect(cartCount()).toBe("0");
+  });
+
   it("closes the cart panel with the X button or by clicking outside", async () => {
     const { user, dialog } = setup();
     const root = () => dialog().parentElement!;
