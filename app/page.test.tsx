@@ -84,6 +84,11 @@ describe("home page", () => {
     tiles.slice(1).forEach((tile) => expect(tile).not.toHaveClass("featured"));
   });
 
+  it("shows the product tile price bold at 1.05rem", () => {
+    const css = readFileSync("components/ProductTile.module.css", "utf8");
+    expect(css).toMatch(/\.price \{[^}]*font-size: 1\.05rem;[^}]*font-weight: 700;/);
+  });
+
   it("raises the menu cart count when Add to cart is clicked", async () => {
     const { user, tiles, cartCount } = setup();
     await user.click(within(tiles[0]).getByRole("button", { name: "Add to cart" }));
