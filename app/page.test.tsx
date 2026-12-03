@@ -89,6 +89,13 @@ describe("home page", () => {
     expect(css).toMatch(/\.price \{[^}]*font-size: 1\.05rem;[^}]*font-weight: 700;/);
   });
 
+  it("gives the Add to cart button a green background with black text", () => {
+    const css = readFileSync("components/ProductTile.module.css", "utf8");
+    const add = css.match(/\.add \{([^}]*)\}/)?.[1] ?? "";
+    expect(add).toMatch(/background: #22c55e;/);
+    expect(add).toMatch(/color: #000;/);
+  });
+
   it("raises the menu cart count when Add to cart is clicked", async () => {
     const { user, tiles, cartCount } = setup();
     await user.click(within(tiles[0]).getByRole("button", { name: "Add to cart" }));
