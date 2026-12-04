@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { act } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -10,6 +11,11 @@ afterEach(() => {
 });
 
 describe("Footer", () => {
+  it("sets the footer text to 0.8125rem", () => {
+    const css = readFileSync("components/Footer.module.css", "utf8");
+    expect(css).toMatch(/\.footer \{[^}]*font-size: 0\.8125rem;/);
+  });
+
   it("shows the visitor's current year even when the page was prerendered the year before", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2025, 11, 20));
