@@ -21,7 +21,7 @@ describe("home page", () => {
     expect(cartCount()).toBe("0");
   });
 
-  it("shows the banner with a floating sneaker, headline, Shop now link, and the footer", () => {
+  it("shows the banner with a floating sneaker, headline, Shop now link, and the footer with the current year", () => {
     setup();
     expect(screen.getByRole("heading", { level: 1, name: "Fresh pairs every week" })).toBeInTheDocument();
     const sneaker = screen.getByTestId("banner-sneaker");
@@ -31,7 +31,9 @@ describe("home page", () => {
     expect(shopNow).toHaveAttribute("href", "#products");
     expect(shopNow).toHaveClass("cta");
     expect(screen.getByRole("region", { name: "Products" })).toHaveAttribute("id", "products");
-    expect(screen.getByRole("contentinfo")).toHaveTextContent("Sole Club");
+    expect(screen.getByRole("contentinfo")).toHaveTextContent(
+      `© ${new Date().getFullYear()} Sole Club. All rights reserved.`,
+    );
   });
 
   it("tilts the sneaker as it floats and gives the Shop now button a white outline on a transparent background", () => {
