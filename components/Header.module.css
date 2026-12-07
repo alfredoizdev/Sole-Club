@@ -44,7 +44,8 @@
   color: var(--red);
 }
 
-.cartButton {
+.cartButton,
+.menuButton {
   justify-self: end;
   position: relative;
   display: grid;
@@ -57,8 +58,13 @@
   transition: border-color 0.2s ease;
 }
 
-.cartButton:hover {
+.cartButton:hover,
+.menuButton:hover {
   border-color: var(--text);
+}
+
+.menuButton {
+  display: none;
 }
 
 .badge {
@@ -79,23 +85,31 @@
 
 @media (max-width: 640px) {
   .header {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "brand cart"
-      "nav nav";
-    row-gap: 12px;
+    grid-template-columns: 1fr auto auto;
   }
 
-  .brand {
-    grid-area: brand;
+  .menuButton {
+    display: grid;
   }
 
   .nav {
-    grid-area: nav;
-    justify-content: center;
+    display: none;
   }
 
-  .cartButton {
-    grid-area: cart;
+  .nav.navOpen {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--page-pad);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navLink {
+    padding: 12px 0;
   }
 }
