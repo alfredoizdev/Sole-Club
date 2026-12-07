@@ -86,6 +86,11 @@ describe("home page", () => {
     tiles.slice(1).forEach((tile) => expect(tile).not.toHaveClass("featured"));
   });
 
+  it("shows the Shop now button text at 1.125rem", () => {
+    const cta = readFileSync("components/Banner.module.css", "utf8").match(/\.cta \{([^}]*)\}/)?.[1] ?? "";
+    expect(cta).toMatch(/font-size: 1\.125rem;/);
+  });
+
   it("shows the product tile price bold at 1.05rem", () => {
     const css = readFileSync("components/ProductTile.module.css", "utf8");
     expect(css).toMatch(/\.price \{[^}]*font-size: 1\.05rem;[^}]*font-weight: 700;/);
