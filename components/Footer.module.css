@@ -6,7 +6,7 @@
   justify-content: space-between;
   padding: 28px var(--page-pad);
   border-top: 1px solid var(--border);
-  color: var(--muted);
+  color: #b0afb7;
   font-size: 0.8125rem;
 }
 

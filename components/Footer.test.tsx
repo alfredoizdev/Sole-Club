@@ -16,6 +16,11 @@ describe("Footer", () => {
     expect(css).toMatch(/\.footer \{[^}]*font-size: 0\.8125rem;/);
   });
 
+  it("uses a lighter grey for the footer text than the shared muted color", () => {
+    const css = readFileSync("components/Footer.module.css", "utf8");
+    expect(css).toMatch(/\.footer \{[^}]*color: #b0afb7;/);
+  });
+
   it("shows the visitor's current year even when the page was prerendered the year before", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2025, 11, 20));
